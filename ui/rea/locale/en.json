@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "REA — Reverse Engineer Anything",
+    "description": "Adds a REA console to the left sidebar and connects the REA MCP server, so the agent can inspect binaries, Electron and JavaScript apps, websites, .NET assemblies, and more — with evidence. Open REA in the left sidebar to start an investigation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

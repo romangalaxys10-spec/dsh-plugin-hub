@@ -1,0 +1,6 @@
+- insert:
+    - id: ax-ssh
+      name: '@local/ax-ssh'
+      config:
+        axPath: ~/.ax/bin/ax
+        sshPath: ssh

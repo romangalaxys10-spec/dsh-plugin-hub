@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Visual Browser",
+    "description": "右侧边栏中的 Antigravity 风格实时浏览器。内嵌本地 agent-browser 仪表盘（http://localhost:4848），聊天时即可观看智能体操控 Chrome（会话标签、URL、实时画面）。请保持仪表盘运行：agent-browser dashboard start。",
+    "detail": "docs/DETAIL.md"
+  }
+}

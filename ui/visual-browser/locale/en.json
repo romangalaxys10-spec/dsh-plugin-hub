@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Visual Browser",
+    "description": "Antigravity-style live browser in the right sidebar. Embeds the local agent-browser dashboard at http://localhost:4848 so you can watch the agent control Chrome (session tabs, URL, live stream) while chatting. Keep the dashboard running with: agent-browser dashboard start.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "title": "AX SSH",
+    "description": "Left-sidebar SSH terminal with google/ax Agent Executor: list tasks, ax ssh into sandboxes, apply YAML, start the local cluster, and open plain SSH hosts.",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": "AX SSH"
+}

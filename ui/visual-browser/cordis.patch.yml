@@ -1,0 +1,4 @@
+- insert:
+    - id: '@dsh-local/view-62403706-d9d9-4289-a606-69b96ba04970:visual-browser'
+      name: '@dsh-local/view-62403706-d9d9-4289-a606-69b96ba04970'
+      config: {}

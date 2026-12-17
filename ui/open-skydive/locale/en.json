@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Open Skydive",
+    "description": "Steer and annotate your desktop by voice or text with local ASR, OCR, Valen-Decision, click approval, and Single/Dual vision. Full Open Skydive feature surface as DSH tools.",
+    "detail": "docs/DETAIL.md"
+  },
+  "dock": {
+    "title": "Open Skydive",
+    "status": "Status",
+    "observe": "Observe",
+    "doctor": "Doctor",
+    "canvas": "Practice canvas",
+    "command": "Local command",
+    "run": "Parse",
+    "mode": "Mode",
+    "single": "Single",
+    "dual": "Dual",
+    "guide": "Guide only",
+    "bridge": "Bridge",
+    "connected": "Connected",
+    "standalone": "Standalone",
+    "favorite": "Favorite",
+    "reset": "Reset",
+    "title": "Title",
+    "theme": "Theme",
+    "sea": "Sky",
+    "dusk": "Sunset",
+    "forest": "Forest",
+    "export": "Export",
+    "speech": "Speech pack",
+    "ocr": "OCR",
+    "live": "Live control needs approval"
+  }
+}

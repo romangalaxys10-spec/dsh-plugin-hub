@@ -1,0 +1,59 @@
+# Secret-free Cordis patch for Rommark's DSH plugins.
+# Copy the blocks you want into ~/.dsh/profiles/web/cordis.patch.yml
+# Do NOT put real API keys in this file. Open Skydive reads keys from
+# DSH credential records or env. Never from this patch.
+#
+# Paths use os.homedir() inside the plugins. The name: field still needs
+# an absolute path to the .mjs file on disk (expand ~ if your DSH build
+# does not expand it).
+
+- insert:
+    # ----- tools -----
+    - id: media-tools
+      name: ~/.dsh/profiles/web/plugins/media-tools.mjs
+      config:
+        python: ~/.venvs/kokoro311/bin/python3
+        ffmpeg: ~/.local/bin/ffmpeg
+        ffprobe: ~/.local/bin/ffprobe
+        defaultVoice: am_michael
+
+    - id: blender-bridge
+      name: ~/.dsh/profiles/web/plugins/blender-bridge.mjs
+      config:
+        host: 127.0.0.1
+        port: 9876
+        timeoutMs: 300000
+
+    - id: token-budget-guard
+      name: ~/.dsh/profiles/web/plugins/token-budget-guard.mjs
+      config:
+        budgetTokens: 2000000
+        warnAtRatio: 0.8
+        stateDir: ~/.dsh/token-budget-ledger
+
+    - id: laya-router
+      name: ~/.dsh/profiles/web/plugins/laya-router.mjs
+      config:
+        python: ~/.venvs/laya-mlx/bin/python
+        cliPath: ~/.dsh/laya-router/laya_cli.py
+        model: aac6fef/laya-mlx
+
+    - id: zcode-bridge
+      name: ~/.dsh/profiles/web/plugins/zcode-bridge.mjs
+      config:
+        dbPath: ~/.zcode/cli/db/db.sqlite
+        autoWorkspace: true
+
+    # ----- UI (loaded from @local / @dsh-local symlinks) -----
+    - id: zcode-sidebar
+      name: @local/zcode-sidebar
+    - id: ax-ssh
+      name: @local/ax-ssh
+    - id: open-skydive
+      name: @local/open-skydive
+    - id: rea
+      name: @local/rea
+    - id: turn-continue
+      name: @local/turn-continue
+    - id: visual-browser
+      name: @dsh-local/dsh-visual-browser

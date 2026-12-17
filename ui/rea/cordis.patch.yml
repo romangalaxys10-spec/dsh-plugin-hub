@@ -1,0 +1,23 @@
+- insert:
+    - id: rea
+      name: '@local/rea'
+    - id: rea-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: rea
+        transport: stdio
+        command: npx
+        args:
+          - '-y'
+          - rea-agents@latest
+          - mcp
+        failOnStartupError: false
+        toolLoading: on-demand
+        startupTimeoutMs: 120000
+        toolCallTimeoutMs: 300000
+        catalogDescriptionMaxLength: 140
+        reconnect:
+          enabled: true
+          initialDelayMs: 1000
+          maxDelayMs: 15000
+          maxAttempts: 3

@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to Rommark's DeepSeek Harness Plugins Hub.
+Format: Keep a Changelog (https://keepachangelog.com/en/1.1.0/).
+
+## [1.0.0] - 2026-12-17
+
+### Added
+- First public pack of the DSH plugins that were in daily use on this Mac.
+
+#### Tools
+- **blender-bridge** — blender_execute / blender_status over the Blender Lab TCP bridge (127.0.0.1:9876).
+- **laya-router** — local MLX typed decisions: choose, score, bool, decide, triage_ticket.
+- **media-tools** — kokoro_speech (optional Apple-ad VO chain) and video_mux (explicit stream mapping).
+- **token-budget-guard** — per-session output-side token ceiling; throws TOKEN_BUDGET_EXCEEDED when done.
+- **zcode-bridge** — read-only ZCode SQLite browser + importer into real DSH sessions.
+
+#### UI
+- **visual-browser** — Antigravity-style right-sidebar live browser around agent-browser.
+- **zcode-sidebar** — left-sidebar ZCode project / chat browser.
+- **ax-ssh** — left-sidebar SSH + google/ax Agent Executor console (xterm.js PTY).
+- **open-skydive** — Open Skydive desktop steering as native DSH tools.
+- **rea** — REA reverse-engineering console in the left sidebar.
+- **turn-continue** — auto-continue transport-failed turns + manual retry.
+
+### Security
+- No API keys, tokens, passwords, SSH hosts, or chat transcripts are committed.
+- Default paths use os.homedir(). Nothing is hardcoded to a username.
+- Sample Cordis patch uses placeholders, not the author's private keys.
+
+[1.0.0]: https://github.com/romangalaxys10-spec/dsh-plugin-hub/releases/tag/v1.0.0

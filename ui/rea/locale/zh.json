@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "REA — 逆向工程任意目标",
+    "description": "在左侧栏添加 REA 控制台，并连接 REA MCP 服务器，让智能体在有证据的前提下分析二进制、Electron/JavaScript 应用、网站和 .NET 程序集。打开左侧栏的 REA 即可开始调查。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "@local/open-skydive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open Skydive desktop steering for DeepSeek Harness: observe, locate, decide, annotate, act, OCR, ASR, Single/Dual vision, approval gate.",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./engine/*.mjs": "./engine/*.mjs"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "engine/*.mjs"
+  ],
+  "engines": {
+    "dsh": "^0.2.3-alpha.3"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

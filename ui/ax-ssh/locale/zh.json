@@ -1,0 +1,8 @@
+{
+  "meta": {
+    "title": "AX SSH",
+    "description": "左侧栏 SSH 终端，集成 google/ax Agent Executor：查看任务、ax ssh 进入沙箱、应用 YAML、启动本地集群，以及连接普通 SSH 主机。",
+    "detail": "docs/DETAIL.md"
+  },
+  "panel": "AX SSH"
+}

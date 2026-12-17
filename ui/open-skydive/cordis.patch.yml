@@ -1,0 +1,15 @@
+- insert:
+    - id: open-skydive
+      name: '@local/open-skydive'
+      config:
+        mode: single
+        driver: auto
+        ocrLang: eng
+        visionProvider: auto
+        valenUrl: https://api.valen-team.workers.dev
+        valenModel: valen-2b
+        valenDualModel: valen-4b
+        zaiBaseUrl: https://api.z.ai/api/anthropic
+        zaiModel: glm-4.6v
+        liveDefault: false
+        approvalRequired: false

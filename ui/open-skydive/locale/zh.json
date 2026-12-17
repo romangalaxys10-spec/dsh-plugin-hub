@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Open Skydive",
+    "description": "用语音或文字操控桌面：本地 ASR、OCR、Valen-Decision、点击审批、Single/Dual 视觉。完整 Open Skydive 功能作为 DSH 工具。",
+    "detail": "docs/DETAIL.md"
+  },
+  "dock": {
+    "title": "Open Skydive",
+    "status": "状态",
+    "observe": "观察屏幕",
+    "doctor": "体检",
+    "canvas": "练习画布",
+    "command": "本地指令",
+    "run": "解析",
+    "mode": "模式",
+    "single": "单脑",
+    "dual": "双脑",
+    "guide": "仅标注",
+    "bridge": "桌面桥",
+    "connected": "已连接",
+    "standalone": "独立模式",
+    "favorite": "收藏",
+    "reset": "还原",
+    "title": "标题",
+    "theme": "配色",
+    "sea": "海蓝",
+    "dusk": "日落",
+    "forest": "松林",
+    "export": "导出",
+    "speech": "语音包",
+    "ocr": "文字识别",
+    "live": "实机控制需要审批"
+  }
+}

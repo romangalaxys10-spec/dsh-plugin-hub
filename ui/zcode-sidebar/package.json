@@ -1,0 +1,22 @@
+{
+  "name": "@local/zcode-sidebar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Left-sidebar ZCode project/chat browser for DeepSeek Harness",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}

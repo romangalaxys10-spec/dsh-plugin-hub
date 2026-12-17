@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Turn auto-continue",
+    "description": "Keeps retrying transport-failed turns after the provider retry budget, queues a continuation, and adds an Auto retry button on the failed-turn row.",
+    "detail": "docs/DETAIL.md"
+  }
+}
