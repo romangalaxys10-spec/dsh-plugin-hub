@@ -29,6 +29,7 @@ link "$HUB/ui/ax-ssh"          "$NM/ax-ssh"          ax-ssh
 link "$HUB/ui/open-skydive"    "$NM/open-skydive"    open-skydive
 link "$HUB/ui/rea"             "$NM/rea"             rea
 link "$HUB/ui/turn-continue"   "$NM/turn-continue"   turn-continue
+link "$HUB/ui/model-usage"     "$NM/model-usage"     model-usage
 link "$HUB/ui/visual-browser"  "$NM2/dsh-visual-browser" visual-browser
 
 echo

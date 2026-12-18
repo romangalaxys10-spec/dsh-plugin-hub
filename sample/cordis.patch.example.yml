@@ -63,5 +63,10 @@
         maxTokensContinues: 24
         maxTokensDelayMs: 400
         maxTokensWindowMs: 21600000
+    - id: model-usage
+      name: @local/model-usage
+      config:
+        daysDefault: 7
+        maxSessions: 400
     - id: visual-browser
       name: @dsh-local/dsh-visual-browser

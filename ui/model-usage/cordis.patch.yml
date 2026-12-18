@@ -1,0 +1,6 @@
+- insert:
+    - id: model-usage
+      name: '@local/model-usage'
+      config:
+        daysDefault: 7
+        maxSessions: 400

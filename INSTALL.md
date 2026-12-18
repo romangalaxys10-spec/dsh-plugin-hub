@@ -52,6 +52,7 @@ to ~/.dsh/profiles/web/cordis.patch.yml.
     ln -sfn "$HUB/ui/open-skydive"   "$NM/open-skydive"
     ln -sfn "$HUB/ui/rea"            "$NM/rea"
     ln -sfn "$HUB/ui/turn-continue"  "$NM/turn-continue"
+    ln -sfn "$HUB/ui/model-usage"    "$NM/model-usage"
     mkdir -p ~/.dsh/profiles/web/node_modules/@dsh-local
     ln -sfn "$HUB/ui/visual-browser" ~/.dsh/profiles/web/node_modules/@dsh-local/dsh-visual-browser
 

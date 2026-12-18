@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Model usage",
+    "description": "ZCode-style token usage for DeepSeek Harness: per model, per day, and per session from local session logs. Cache reads shown separately. No cloud.",
+    "detail": "docs/DETAIL.md"
+  },
+  "usage": {
+    "title": "Model usage",
+    "today": "Today",
+    "d7": "7 days",
+    "d30": "30 days",
+    "all": "All time",
+    "refresh": "Refresh",
+    "requests": "Requests",
+    "input": "Uncached in",
+    "cacheRead": "Cache read",
+    "cacheWrite": "Cache write",
+    "output": "Output",
+    "total": "Total",
+    "peak": "Peak prompt",
+    "models": "By model",
+    "days": "By day",
+    "sessions": "By session",
+    "loading": "Scanning session logs…",
+    "empty": "No usage in this window.",
+    "copy": "Copy markdown",
+    "cachedNote": "Cache-read tokens are billed cheaper on coding plans; they are not uncached input.",
+    "sessionCount": "sessions",
+    "modelCount": "models"
+  }
+}

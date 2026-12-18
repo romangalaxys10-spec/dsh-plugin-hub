@@ -6,6 +6,12 @@ Format: Keep a Changelog (https://keepachangelog.com/en/1.1.0/).
 ## [1.1.0] - 2026-12-18
 
 ### Added
+- **model-usage** — ZCode-style Usage sidebar for DSH. Scans local session logs
+  (`session.v4.jsonl.zstd`) and folds `assistant/message` usage into per-model,
+  per-day, and per-session totals. Cache reads stay separate from uncached
+  input. Tools: `usage_report`, `usage_refresh`.
+
+### Added
 - **turn-continue 1.1.0** — ZCode-style auto-resume after `turn/end` `max-tokens`
   ("Output token limit reached"). Long sessions no longer stop at the ceiling.
   Consecutive cuts escalate: smaller pieces, then a checklist plus `/compact`.

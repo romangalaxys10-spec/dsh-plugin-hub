@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "模型用量",
+    "description": "DeepSeek Harness 的 ZCode 风格 token 用量：按模型、按天、按会话，来自本地会话日志。缓存读取单独展示。",
+    "detail": "docs/DETAIL.md"
+  },
+  "usage": {
+    "title": "模型用量",
+    "today": "今天",
+    "d7": "7 天",
+    "d30": "30 天",
+    "all": "全部",
+    "refresh": "刷新",
+    "requests": "请求数",
+    "input": "未缓存输入",
+    "cacheRead": "缓存读取",
+    "cacheWrite": "缓存写入",
+    "output": "输出",
+    "total": "总计",
+    "peak": "峰值提示",
+    "models": "按模型",
+    "days": "按天",
+    "sessions": "按会话",
+    "loading": "正在扫描会话日志…",
+    "empty": "该时间窗内没有用量。",
+    "copy": "复制 Markdown",
+    "cachedNote": "缓存读取在 Coding Plan 中计费更低；不要当成未缓存输入。",
+    "sessionCount": "会话",
+    "modelCount": "模型"
+  }
+}

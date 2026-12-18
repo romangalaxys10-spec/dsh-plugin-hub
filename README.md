@@ -36,6 +36,7 @@ Everything here was in daily use on a Mac (Apple silicon) DSH profile before it 
 | **open-skydive** | Conversation tools | Open Skydive desktop steering: observe, locate, decide, annotate, act after approval. |
 | **rea** | Left sidebar | REA reverse-engineering console + REA MCP connection. |
 | **turn-continue** | Conversation | Auto-continue transport-failed turns; ZCode-style resume of output-token-limit cuts; manual retry control. |
+| **model-usage** | Left sidebar | ZCode-style model token usage: per model, per day, per session, from local DSH logs. Cache reads shown separately. |
 
 ## Install
 
@@ -77,6 +78,7 @@ Every plugin has its own README.md with config, requirements, and first-run note
 - ui/open-skydive
 - ui/rea
 - ui/turn-continue
+- ui/model-usage
 
 A complete, **secret-free** Cordis patch is in sample/cordis.patch.example.yml. Copy the blocks you want into ~/.dsh/profiles/web/cordis.patch.yml.
 
