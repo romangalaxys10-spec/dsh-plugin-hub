@@ -35,7 +35,7 @@ Everything here was in daily use on a Mac (Apple silicon) DSH profile before it 
 | **ax-ssh** | Left sidebar | SSH console + google/ax Agent Executor tasks, xterm.js PTY. |
 | **open-skydive** | Conversation tools | Open Skydive desktop steering: observe, locate, decide, annotate, act after approval. |
 | **rea** | Left sidebar | REA reverse-engineering console + REA MCP connection. |
-| **turn-continue** | Conversation | Auto-continue transport-failed turns; manual retry control. |
+| **turn-continue** | Conversation | Auto-continue transport-failed turns; ZCode-style resume of output-token-limit cuts; manual retry control. |
 
 ## Install
 

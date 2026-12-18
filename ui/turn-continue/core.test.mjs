@@ -3,9 +3,12 @@ import assert from 'node:assert/strict'
 import {
   ContinueBudget,
   FollowupBudget,
+  MAX_TOKENS_CONTINUE_PROMPT,
   attemptKey,
   followupText,
+  isMaxTokensTurnEnd,
   isRetryableFailure,
+  maxTokensFollowupText,
   nextDelay,
 } from './core.mjs'
 
@@ -117,6 +120,31 @@ ok('followupText includes code and clips long messages', () => {
   assert.ok(text.includes('…'))
   assert.ok(text.length < 500)
   assert.match(followupText('TIMEOUT', ''), /TIMEOUT error/)
+})
+
+ok('max-tokens turn/end is detected, other endings are not', () => {
+  assert.equal(isMaxTokensTurnEnd({ type: 'turn/end', data: { reason: { kind: 'max-tokens' } } }), true)
+  assert.equal(isMaxTokensTurnEnd({ type: 'turn/end', data: { reason: { kind: 'completed' } } }), false)
+  assert.equal(isMaxTokensTurnEnd({ type: 'turn/end', data: { reason: { kind: 'aborted' } } }), false)
+  assert.equal(isMaxTokensTurnEnd({ type: 'assistant/message' }), false)
+  assert.equal(isMaxTokensTurnEnd({}), false)
+  assert.equal(isMaxTokensTurnEnd(null), false)
+  assert.equal(isMaxTokensTurnEnd(undefined), false)
+})
+
+ok('max-tokens followup escalates with streak and stays resume-first', () => {
+  const first = maxTokensFollowupText(1)
+  assert.match(first, /Output token limit hit/)
+  assert.match(first, /Resume directly/)
+  assert.match(first, /no apology/i)
+  assert.match(first, /smaller pieces/)
+  assert.doesNotMatch(first, /compact/)
+  const three = maxTokensFollowupText(3)
+  assert.match(three, /Append or patch only/)
+  const six = maxTokensFollowupText(6)
+  assert.match(six, /automatic continue #6/)
+  assert.match(six, /\/compact/)
+  assert.ok(MAX_TOKENS_CONTINUE_PROMPT.length > 40)
 })
 
 console.log(`\n${passed} assertions passed`)

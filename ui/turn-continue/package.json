@@ -1,9 +1,9 @@
 {
   "name": "@local/turn-continue",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Auto-continue transport-failed turns and add an Auto retry control on the failed-turn row.",
+  "description": "Auto-continue transport-failed turns, resume output-token-limit cuts, and add an Auto retry control on the failed-turn row.",
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

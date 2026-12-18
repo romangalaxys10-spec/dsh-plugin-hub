@@ -12,6 +12,10 @@
  *    same retryable failure, queue one followup user message so a fresh turn
  *    resumes from durable history. A sliding window caps this so a multi-hour
  *    outage cannot spin unattended.
+ * 3. `turn/end` with `reason.kind === 'max-tokens'` is a successful finish
+ *    whose output hit the ceiling (UI: "Output token limit reached"). That is
+ *    not a request error. We queue a ZCode-style resume followup so very long
+ *    sessions keep moving instead of stopping at every ceiling.
  *
  * Cancellation, auth, quota, context overflow, and other deterministic
  * failures are never continued.
@@ -28,13 +32,15 @@ import {
   FollowupBudget,
   attemptKey,
   followupText,
+  isMaxTokensTurnEnd,
   isRetryableFailure,
+  maxTokensFollowupText,
   nextDelay,
 } from './core.mjs'
 
 export const name = 'turn-continue'
 
-export const inject = []
+export const inject = ['agents']
 
 /** Defaults applied when the loader omits a field. */
 export const defaults = Object.freeze({
@@ -48,6 +54,10 @@ export const defaults = Object.freeze({
   followupDelayMs: 2_000,
   maxFollowups: 5,
   followupWindowMs: 30 * 60 * 1000,
+  maxTokensContinue: true,
+  maxTokensContinues: 16,
+  maxTokensDelayMs: 400,
+  maxTokensWindowMs: 6 * 60 * 60 * 1000,
 })
 
 function bool(value, fallback) {
@@ -82,8 +92,12 @@ export function resolveConfig(input = {}) {
     codes: codesIn(raw.codes, defaults.codes),
     autoFollowup: bool(raw.autoFollowup, defaults.autoFollowup),
     followupDelayMs: numIn(raw.followupDelayMs, defaults.followupDelayMs, 0, 60_000),
-    maxFollowups: intIn(raw.maxFollowups, defaults.maxFollowups, 0, 32),
+    maxFollowups: intIn(raw.maxFollowups, defaults.maxFollowups, 0, 64),
     followupWindowMs: numIn(raw.followupWindowMs, defaults.followupWindowMs, 60_000, 24 * 60 * 60 * 1000),
+    maxTokensContinue: bool(raw.maxTokensContinue, defaults.maxTokensContinue),
+    maxTokensContinues: intIn(raw.maxTokensContinues, defaults.maxTokensContinues, 0, 64),
+    maxTokensDelayMs: numIn(raw.maxTokensDelayMs, defaults.maxTokensDelayMs, 0, 60_000),
+    maxTokensWindowMs: numIn(raw.maxTokensWindowMs, defaults.maxTokensWindowMs, 60_000, 7 * 24 * 60 * 60 * 1000),
   })
 }
 
@@ -113,6 +127,10 @@ export function apply(ctx, config) {
   }
   const continues = new ContinueBudget(c.maxContinues)
   const followups = new FollowupBudget(c.maxFollowups, c.followupWindowMs)
+  const maxTokenTakes = new ContinueBudget(c.maxTokensContinues)
+  const maxTokenWindow = new FollowupBudget(c.maxTokensContinues, c.maxTokensWindowMs)
+  /** @type {Map<string, number>} agent id -> last max-tokens turn number */
+  const maxTokenTurns = new Map()
   const lifetime = new AbortController()
   /** @type {Set<Promise<unknown>>} */
   const active = new Set()
@@ -171,6 +189,64 @@ export function apply(ctx, config) {
     return track(recover(payload, next))
   })
 
+  /**
+   * Output-token ceiling: the turn already finished successfully as max-tokens.
+   * Wake a new turn with a resume prompt instead of leaving the "Output token
+   * limit reached" row for the user to click.
+   */
+  const disposeMaxTokens = c.maxTokensContinue
+    ? ctx.on('session/event', (session, event) => {
+        if (!c.enabled || lifetime.signal.aborted) return
+        if (event?.type !== 'turn/end') return
+        const agent = ctx.agents?.get?.(session.id)
+        if (agent === undefined || agent.session !== session) return
+        if (!isMaxTokensTurnEnd(event)) {
+          // Any other ending (completed, aborted, error) resets the streak.
+          maxTokenTurns.set(agent.id + ':streak', 0)
+          return
+        }
+        const turn = Number(event.data?.turn)
+        const last = maxTokenTurns.get(agent.id)
+        const streak = last !== undefined && Number.isSafeInteger(last) && turn === last + 1
+          ? (maxTokenTurns.get(agent.id + ':streak') ?? 1) + 1
+          : 1
+        maxTokenTurns.set(agent.id, turn)
+        maxTokenTurns.set(agent.id + ':streak', streak)
+
+        if (!maxTokenWindow.take(agent.id)) {
+          ctx.logger?.info?.(
+            'turn-continue: max-tokens window exhausted for session %s after %s turns',
+            agent.id, turn,
+          )
+          return
+        }
+        if (!maxTokenTakes.take(agent.id)) {
+          ctx.logger?.info?.(
+            'turn-continue: max-tokens continue budget exhausted for session %s at turn %s',
+            agent.id, turn,
+          )
+          return
+        }
+        const timer = setTimeout(() => {
+          if (lifetime.signal.aborted) return
+          try {
+            if (agent.inbox.hasPending) return
+            agent.followup(createUserMessage({
+              content: [{ type: 'text', text: maxTokensFollowupText(streak) }],
+              source: { kind: 'user' },
+            }))
+            ctx.logger?.info?.(
+              'turn-continue: queued max-tokens resume for session %s after turn %s (streak %s)',
+              agent.id, turn, streak,
+            )
+          } catch (error) {
+            ctx.logger?.warn?.('turn-continue: max-tokens followup failed: %o', error)
+          }
+        }, c.maxTokensDelayMs)
+        lifetime.signal.addEventListener('abort', () => clearTimeout(timer), { once: true })
+      })
+    : undefined
+
   async function recover(payload, next) {
     const { agent, turn, step, failure, signal } = payload
     let downstream
@@ -211,6 +287,7 @@ export function apply(ctx, config) {
 
   ctx.effect(async () => {
     disposeListener()
+    disposeMaxTokens?.()
     lifetime.abort(new Error('turn-continue disposed'))
     await Promise.allSettled([...active])
   }, 'turn-continue: abort active recovery')

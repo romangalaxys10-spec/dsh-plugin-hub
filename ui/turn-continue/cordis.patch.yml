@@ -1,3 +1,12 @@
 - insert:
     - id: turn-continue
       name: '@local/turn-continue'
+      config:
+        enabled: true
+        maxContinues: 8
+        autoFollowup: true
+        maxTokensContinue: true
+        maxTokensContinues: 24
+        maxTokensDelayMs: 400
+        maxTokensWindowMs: 21600000
+

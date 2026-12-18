@@ -18,6 +18,12 @@ loop or the provider retry schema.
 3. **Auto retry button.** The Client half replaces the `turn-error` chat row
    with the same status line plus **Auto retry**. Clicking it sends a queued
    continuation prompt on the live Session.
+4. **Output token limit (ZCode-style resume).** When a turn ends as
+   `max-tokens` (UI: "Output token limit reached"), the plugin queues a short
+   resume user message after ~400ms so very long sessions keep moving.
+   Streak 3+ asks the model to patch instead of rewrite. Streak 6+ suggests
+   `/compact` or a checklist file. This is not a request error; it is a
+   successful finish that DSH treats as a ceiling.
 
 ## Never continued
 
@@ -43,6 +49,10 @@ All fields are optional; defaults are shown.
     followupDelayMs: 2000
     maxFollowups: 5
     followupWindowMs: 1800000
+    maxTokensContinue: true
+    maxTokensContinues: 16
+    maxTokensDelayMs: 400
+    maxTokensWindowMs: 21600000
 ```
 
 Set `autoFollowup: false` if you only want the button. Set `maxContinues: 0`

@@ -169,3 +169,47 @@ export function followupText(code, message) {
     + 'Continue the task from exactly where it stopped. Do not repeat completed work, '
     + 'and do not apologize for the interruption.'
 }
+
+/**
+ * ZCode-style resume after the model hit the output-token ceiling.
+ * DSH ends that turn as `max-tokens` (a successful finish, not an error),
+ * so this is a new-turn followup, not an `agent/request-error` retry.
+ */
+export const MAX_TOKENS_CONTINUE_PROMPT = Object.freeze(
+  'Output token limit hit. Resume directly. No apology, no recap of what you were doing. '
+  + 'Pick up mid-thought if that is where the cut happened. '
+  + 'Break remaining work into smaller pieces. '
+  + 'Prefer one tool call or one file chunk at a time.',
+)
+
+/**
+ * @param {{ type?: unknown, data?: { reason?: { kind?: unknown } } }} event
+ * @returns {boolean}
+ */
+export function isMaxTokensTurnEnd(event) {
+  if (event === null || typeof event !== 'object') return false
+  if (event.type !== 'turn/end') return false
+  return event.data?.reason?.kind === 'max-tokens'
+}
+
+/**
+ * Followup body after a max-tokens turn. Later streaks push smaller steps
+ * and, eventually, an explicit compact/split suggestion so a 1M-context
+ * session cannot silently loop full-file rewrites.
+ * @param {number} streak one-based count of consecutive max-tokens turns
+ */
+export function maxTokensFollowupText(streak) {
+  const n = Number.isSafeInteger(streak) && streak > 0 ? streak : 1
+  if (n >= 6) {
+    return MAX_TOKENS_CONTINUE_PROMPT
+      + ` This is automatic continue #${n} after an output-token cut. `
+      + 'Before more output, write a short remaining-work checklist to a file, '
+      + 'then execute only the next checkbox. Consider /compact or a fresh session '
+      + 'seeded with that checklist if context pressure is high.'
+  }
+  if (n >= 3) {
+    return MAX_TOKENS_CONTINUE_PROMPT
+      + ' Stop rewriting large artifacts from scratch. Append or patch only the remaining piece.'
+  }
+  return MAX_TOKENS_CONTINUE_PROMPT
+}

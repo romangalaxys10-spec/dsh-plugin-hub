@@ -3,6 +3,18 @@
 All notable changes to Rommark's DeepSeek Harness Plugins Hub.
 Format: Keep a Changelog (https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- **turn-continue 1.1.0** — ZCode-style auto-resume after `turn/end` `max-tokens`
+  ("Output token limit reached"). Long sessions no longer stop at the ceiling.
+  Consecutive cuts escalate: smaller pieces, then a checklist plus `/compact`.
+  Budget: 24 continues / 6 hours (configurable). Transport retry unchanged.
+
+### Changed
+- turn-continue now injects `agents` so the Host listener can follow up the
+  live Agent after a max-tokens turn.
+
 ## [1.0.0] - 2026-12-17
 
 ### Added
@@ -28,4 +40,5 @@ Format: Keep a Changelog (https://keepachangelog.com/en/1.1.0/).
 - Default paths use os.homedir(). Nothing is hardcoded to a username.
 - Sample Cordis patch uses placeholders, not the author's private keys.
 
+[1.1.0]: https://github.com/romangalaxys10-spec/dsh-plugin-hub/releases/tag/v1.1.0
 [1.0.0]: https://github.com/romangalaxys10-spec/dsh-plugin-hub/releases/tag/v1.0.0
