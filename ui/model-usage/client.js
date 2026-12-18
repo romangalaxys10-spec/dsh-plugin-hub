@@ -155,7 +155,8 @@ window.__ModuleLoader__.load({
       return lines.join('\n')
     }
 
-    function UsagePage() {
+    function UsagePage(props) {
+      const close = typeof props?.close === 'function' ? props.close : null
       const [range, setRange] = useState(7)
       const [data, setData] = useState(null)
       const [loading, setLoading] = useState(true)
@@ -220,6 +221,7 @@ window.__ModuleLoader__.load({
           ),
           h('button', { style: css.btn, onClick: refresh, disabled: loading }, loading ? '…' : 'Refresh'),
           h('button', { style: css.btn, onClick: copy, disabled: !data }, copied ? 'Copied' : 'MD'),
+          close ? h('button', { style: css.btn, onClick: close }, 'Close') : null,
         ),
         h('div', { style: css.body },
           error ? h('div', { style: css.err }, error) : null,
@@ -346,6 +348,7 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots'],
       apply(ctx) {
+        // Sidebar panel (optional second surface).
         ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
           name: 'sidebar.panellist',
           id: PANEL_ID,
@@ -356,6 +359,19 @@ window.__ModuleLoader__.load({
           name: 'main',
           key: PANEL_ID,
         }, UsagePage))
+        // Settings section — the surface the user asked for.
+        ctx.slots.inject('settings.section', () => ctx.slots.register({
+          name: 'settings.section',
+          id: 'model-usage',
+          order: 80,
+          label: 'Model usage',
+        }, UsagePage))
+        ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
+          name: 'settings.section.icon',
+          id: 'model-usage',
+          order: 80,
+          label: 'Model usage',
+        }, UsageIcon))
       },
     }
   },

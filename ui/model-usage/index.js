@@ -273,6 +273,7 @@ class UsageStore {
         continue
       }
       try {
+        if (signal?.aborted) break
         const buf = await decompressSession(file, signal)
         const { events, title } = parseNdjson(buf)
         const fileRows = []
@@ -462,28 +463,65 @@ export function apply(ctx, config = {}) {
     },
   }))
 
-  // HTTP API for the sidebar page.
+  // HTTP API for the sidebar and Settings pages.
+  // Handlers never reject: the /api last-resort guard would turn a throw into HTTP 400.
   const connection = ctx.get?.('connection')
   if (connection?.fetch?.register !== undefined) {
     const json = (value, status = 200) =>
-      new Response(JSON.stringify(value), {
+      new Response(JSON.stringify(value, (_key, v) => (typeof v === 'bigint' ? Number(v) : v)), {
         status,
         headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
       })
+    const emptyView = (error) => ({
+      generatedAt: Date.now(),
+      days: 7,
+      scanned: 0,
+      skipped: 0,
+      finishedAt: Date.now(),
+      totals: emptyTotals(),
+      models: [],
+      days: [],
+      sessions: [],
+      providers: [],
+      sessionCount: 0,
+      modelCount: 0,
+      firstTime: 0,
+      lastTime: 0,
+      error,
+    })
+    const daysFromRequest = (request) => {
+      try {
+        const url = new URL(request.url)
+        const raw = url.searchParams.get('days')
+        const n = raw === null || raw === '' ? cfg.daysDefault : Number(raw)
+        return Number.isFinite(n) ? n : cfg.daysDefault
+      } catch {
+        return cfg.daysDefault
+      }
+    }
+    ctx.effect(
+      () =>
+        connection.fetch.register({
+          path: '/api/model-usage/ping',
+          methods: ['GET', 'POST'],
+          requestBody: 'buffered',
+          fetch: async () => json({ ok: true, at: Date.now() }),
+        }),
+      'model-usage: ping route',
+    )
     ctx.effect(
       () =>
         connection.fetch.register({
           path: '/api/model-usage/summary',
           methods: ['GET', 'POST'],
+          requestBody: 'buffered',
           fetch: async (request) => {
             try {
-              const url = new URL(request.url)
-              const daysRaw = url.searchParams.get('days')
-              const days = daysRaw === null || daysRaw === '' ? cfg.daysDefault : Number(daysRaw)
-              const snap = await store.ensure(request.signal, 10_000)
-              return json(publicSnapshot(snap, Number.isFinite(days) ? days : 7))
+              const days = daysFromRequest(request)
+              const snap = await store.ensure(undefined, 10_000)
+              return json(publicSnapshot(snap, days))
             } catch (error) {
-              return json({ error: String(error?.message ?? error) }, 500)
+              return json(emptyView(String(error?.stack || error?.message || error).slice(0, 1200)))
             }
           },
         }),
@@ -493,13 +531,14 @@ export function apply(ctx, config = {}) {
       () =>
         connection.fetch.register({
           path: '/api/model-usage/refresh',
-          methods: ['POST'],
+          methods: ['GET', 'POST'],
+          requestBody: 'buffered',
           fetch: async () => {
             try {
               const snap = await store.scan()
               return json(publicSnapshot(snap, 0))
             } catch (error) {
-              return json({ error: String(error?.message ?? error) }, 500)
+              return json(emptyView(String(error?.stack || error?.message || error).slice(0, 1200)))
             }
           },
         }),
